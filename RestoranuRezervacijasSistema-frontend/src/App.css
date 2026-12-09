@@ -46,6 +46,9 @@
 .confirmation { margin-top: 18px; padding: 12px; background: #eef4ef; color: var(--green); font-size: 14px; }
 
 .menu-card { margin-top: 16px; }
+.categories { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.category { padding: 7px 10px; border: 1px solid var(--line); border-radius: 3px; background: white; color: var(--muted); cursor: pointer; font-size: 13px; }
+.category:hover, .category.active { border-color: var(--green); color: var(--green); }
 .menu-list { margin: 0; padding: 0; list-style: none; }
 .menu-item { display: flex; justify-content: space-between; gap: 12px; padding: 14px 0; border-top: 1px solid var(--line); }
 .menu-item h3 { margin: 4px 0; font-size: 16px; }

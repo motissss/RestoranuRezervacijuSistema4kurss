@@ -24,6 +24,7 @@ const tables: DiningTable[] = [
 ]
 
 const timeSlots = ['17:30', '18:00', '18:30', '19:00', '19:30', '20:00']
+const categories = ['Viss', 'Uzkoda', 'Pamatēdiens', 'Deserts']
 
 const menu: MenuItem[] = [
   {
@@ -63,10 +64,14 @@ function App() {
   const [time, setTime] = useState('19:00')
   const [guestCount, setGuestCount] = useState(2)
   const [selectedTable, setSelectedTable] = useState<number | null>(null)
+  const [category, setCategory] = useState('Viss')
   const [name, setName] = useState('')
   const [phone, setPhone] = useState('')
   const [bookingOpen, setBookingOpen] = useState(false)
   const [isConfirmed, setIsConfirmed] = useState(false)
+  const visibleMenu = category === 'Viss'
+    ? menu
+    : menu.filter((item) => item.category === category)
 
   function clearTableSelection() {
     setSelectedTable(null)
@@ -209,8 +214,21 @@ function App() {
 
         <section className="card menu-card" id="menu">
           <h2>Ēdienkarte</h2>
+          <div className="categories" aria-label="Ēdienu kategorijas">
+            {categories.map((item) => (
+              <button
+                aria-pressed={category === item}
+                className={category === item ? 'category active' : 'category'}
+                key={item}
+                onClick={() => setCategory(item)}
+                type="button"
+              >
+                {item}
+              </button>
+            ))}
+          </div>
           <ul className="menu-list">
-            {menu.map((item) => (
+            {visibleMenu.map((item) => (
               <li className="menu-item" key={item.name}>
                 <div>
                   <p className="menu-category">{item.category}</p>
