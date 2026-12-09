@@ -30,6 +30,7 @@ function App() {
   const [guestCount, setGuestCount] = useState(2)
   const [selectedTable, setSelectedTable] = useState<number | null>(null)
   const [name, setName] = useState('')
+  const [phone, setPhone] = useState('')
   const [bookingOpen, setBookingOpen] = useState(false)
   const [isConfirmed, setIsConfirmed] = useState(false)
 
@@ -148,6 +149,16 @@ function App() {
                   onChange={(event) => setName(event.target.value)}
                   required
                   value={name}
+                />
+              </label>
+              <label>
+                Tālrunis
+                <input
+                  autoComplete="tel"
+                  onChange={(event) => setPhone(event.target.value)}
+                  required
+                  type="tel"
+                  value={phone}
                 />
               </label>
               <button className="button" type="submit">Apstiprināt izvēli</button>
