@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, type FormEvent } from 'react'
 import './App.css'
 
 type DiningTable = {
@@ -29,9 +29,19 @@ function App() {
   const [time, setTime] = useState('19:00')
   const [guestCount, setGuestCount] = useState(2)
   const [selectedTable, setSelectedTable] = useState<number | null>(null)
+  const [name, setName] = useState('')
+  const [bookingOpen, setBookingOpen] = useState(false)
+  const [isConfirmed, setIsConfirmed] = useState(false)
 
   function clearTableSelection() {
     setSelectedTable(null)
+    setBookingOpen(false)
+    setIsConfirmed(false)
+  }
+
+  function confirmBooking(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    setIsConfirmed(true)
   }
 
   return (
@@ -106,7 +116,11 @@ function App() {
                   className={`table-button${isSelected ? ' selected' : ''}`}
                   disabled={unavailable}
                   key={table.id}
-                  onClick={() => setSelectedTable(table.id)}
+                  onClick={() => {
+                    setSelectedTable(table.id)
+                    setBookingOpen(false)
+                    setIsConfirmed(false)
+                  }}
                   type="button"
                 >
                   <strong>Galdiņš {table.id}</strong>
@@ -116,10 +130,34 @@ function App() {
             })}
           </div>
 
-          {selectedTable !== null && (
-            <p className="selection-message" role="status">
-              Izvēlēts galdiņš {selectedTable} · {date} · {time} · {guestCount} viesi
-            </p>
+          {selectedTable !== null && !bookingOpen && !isConfirmed && (
+            <div className="booking-step">
+              <p>Izvēlēts galdiņš {selectedTable} · {date} · {time} · {guestCount} viesi</p>
+              <button className="button" onClick={() => setBookingOpen(true)} type="button">
+                Turpināt
+              </button>
+            </div>
+          )}
+
+          {selectedTable !== null && bookingOpen && !isConfirmed && (
+            <form className="contact-form" onSubmit={confirmBooking}>
+              <label>
+                Vārds
+                <input
+                  autoComplete="name"
+                  onChange={(event) => setName(event.target.value)}
+                  required
+                  value={name}
+                />
+              </label>
+              <button className="button" type="submit">Apstiprināt izvēli</button>
+            </form>
+          )}
+
+          {selectedTable !== null && isConfirmed && (
+            <div className="confirmation" role="status">
+              Galdiņš {selectedTable} ir izvēlēts. Paldies, {name}!
+            </div>
           )}
         </section>
       </main>
