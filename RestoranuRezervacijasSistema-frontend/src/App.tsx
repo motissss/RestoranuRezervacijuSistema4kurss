@@ -84,6 +84,14 @@ function App() {
     setIsConfirmed(true)
   }
 
+  function startNewBooking() {
+    setSelectedTable(null)
+    setBookingOpen(false)
+    setIsConfirmed(false)
+    setName('')
+    setPhone('')
+  }
+
   return (
     <div className="page">
       <header className="header">
@@ -207,7 +215,13 @@ function App() {
 
           {selectedTable !== null && isConfirmed && (
             <div className="confirmation" role="status">
-              Galdiņš {selectedTable} ir izvēlēts. Paldies, {name}!
+              <div>
+                <strong>Paldies, {name}!</strong>
+                <p>Galdiņš {selectedTable} ir izvēlēts. Šis ir priekšskatījums — rezervācija netiek saglabāta.</p>
+              </div>
+              <button className="button button-light" onClick={startNewBooking} type="button">
+                Labi
+              </button>
             </div>
           )}
         </section>
