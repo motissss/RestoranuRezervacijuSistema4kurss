@@ -9,3 +9,7 @@ Route::get('/restaurants', function () {
         ->orderBy('name')
         ->get();
 });
+
+Route::get('/restaurants/{restaurant}', function (Restaurant $restaurant) {
+    return $restaurant->load('dishes');
+});
