@@ -7,6 +7,13 @@ type DiningTable = {
   booked?: boolean
 }
 
+type MenuItem = {
+  name: string
+  description: string
+  price: string
+  category: string
+}
+
 const tables: DiningTable[] = [
   { id: 1, seats: 2 },
   { id: 2, seats: 4 },
@@ -17,6 +24,33 @@ const tables: DiningTable[] = [
 ]
 
 const timeSlots = ['17:30', '18:00', '18:30', '19:00', '19:30', '20:00']
+
+const menu: MenuItem[] = [
+  {
+    name: 'Rudens sēņu izlase',
+    description: 'Meža sēnes, sviesta mērce un grauzdēta maize',
+    price: '12 €',
+    category: 'Uzkoda',
+  },
+  {
+    name: 'Lēni gatavots liellops',
+    description: 'Kartupeļu krēms, sakņu dārzeņi un timiāna sula',
+    price: '24 €',
+    category: 'Pamatēdiens',
+  },
+  {
+    name: 'Cūkas fileja ar ābolu',
+    description: 'Cepts ābols, selerijas biezenis un salvijas sviests',
+    price: '21 €',
+    category: 'Pamatēdiens',
+  },
+  {
+    name: 'Dzērveņu debesmanna',
+    description: 'Mandeļu drumstalas un vaniļas krēms',
+    price: '8 €',
+    category: 'Deserts',
+  },
+]
 
 function getDate(daysFromToday: number) {
   const date = new Date()
@@ -49,6 +83,7 @@ function App() {
     <div className="page">
       <header className="header">
         <a className="logo" href="#home">māja</a>
+        <a className="header-link" href="#menu">Ēdienkarte</a>
         <a className="button button-small" href="#tables">Izvēlēties galdiņu</a>
       </header>
 
@@ -170,6 +205,22 @@ function App() {
               Galdiņš {selectedTable} ir izvēlēts. Paldies, {name}!
             </div>
           )}
+        </section>
+
+        <section className="card menu-card" id="menu">
+          <h2>Ēdienkarte</h2>
+          <ul className="menu-list">
+            {menu.map((item) => (
+              <li className="menu-item" key={item.name}>
+                <div>
+                  <p className="menu-category">{item.category}</p>
+                  <h3>{item.name}</h3>
+                  <p className="menu-description">{item.description}</p>
+                </div>
+                <strong>{item.price}</strong>
+              </li>
+            ))}
+          </ul>
         </section>
       </main>
 

@@ -13,6 +13,8 @@
 
 .header { min-height: 64px; border-bottom: 1px solid var(--line); }
 .logo { color: var(--ink); font-size: 20px; font-weight: 700; text-decoration: none; }
+.header-link { color: var(--muted); font-size: 14px; text-decoration: none; }
+.header-link:hover { color: var(--ink); }
 .button { display: inline-flex; min-height: 40px; align-items: center; justify-content: center; padding: 0 14px; border: 0; border-radius: 3px; background: var(--green); color: white; cursor: pointer; font-weight: 600; text-decoration: none; }
 .button:hover { background: #285538; }
 .button-small { min-height: 36px; font-size: 13px; }
@@ -42,6 +44,15 @@
 .contact-form label { display: grid; gap: 6px; color: var(--muted); font-size: 13px; }
 .contact-form input { width: 100%; height: 38px; padding: 0 8px; border: 1px solid var(--line); border-radius: 3px; }
 .confirmation { margin-top: 18px; padding: 12px; background: #eef4ef; color: var(--green); font-size: 14px; }
+
+.menu-card { margin-top: 16px; }
+.menu-list { margin: 0; padding: 0; list-style: none; }
+.menu-item { display: flex; justify-content: space-between; gap: 12px; padding: 14px 0; border-top: 1px solid var(--line); }
+.menu-item h3 { margin: 4px 0; font-size: 16px; }
+.menu-item p { margin: 0; }
+.menu-category { color: var(--muted); font-size: 12px; }
+.menu-item .menu-description { margin-top: 4px; color: var(--muted); font-size: 13px; }
+.menu-item strong { white-space: nowrap; }
 
 .footer { margin-top: 24px; padding: 16px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
 
