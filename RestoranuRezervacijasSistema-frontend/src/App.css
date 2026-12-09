@@ -1,0 +1,50 @@
+.page {
+  width: min(800px, calc(100% - 32px));
+  margin: 0 auto;
+}
+
+.header,
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.header { min-height: 64px; border-bottom: 1px solid var(--line); }
+.logo { color: var(--ink); font-size: 20px; font-weight: 700; text-decoration: none; }
+.button { display: inline-flex; min-height: 40px; align-items: center; justify-content: center; padding: 0 14px; border: 0; border-radius: 3px; background: var(--green); color: white; cursor: pointer; font-weight: 600; text-decoration: none; }
+.button:hover { background: #285538; }
+.button-small { min-height: 36px; font-size: 13px; }
+
+.intro { padding: 36px 0 24px; }
+.eyebrow { margin: 0 0 8px; color: var(--muted); font-size: 12px; font-weight: 700; }
+.intro h1 { margin: 0; font-size: 34px; }
+.intro > p:last-child { color: var(--muted); }
+
+.card { padding: 20px; border: 1px solid var(--line); background: var(--paper); }
+.card h2 { margin: 0 0 16px; font-size: 20px; }
+.booking-fields { display: grid; grid-template-columns: 1.2fr 1fr .7fr; gap: 10px; }
+.booking-fields label { display: grid; gap: 6px; color: var(--muted); font-size: 13px; }
+.booking-fields input,
+.booking-fields select { width: 100%; min-width: 0; height: 38px; padding: 0 8px; border: 1px solid var(--line); border-radius: 3px; background: white; color: var(--ink); }
+.card .table-heading { margin-top: 24px; }
+.table-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.table-button { display: grid; gap: 5px; padding: 12px 8px; border: 1px solid var(--line); border-radius: 3px; background: white; color: var(--ink); cursor: pointer; }
+.table-button:hover:not(:disabled),
+.table-button.selected { border-color: var(--green); background: #eef4ef; }
+.table-button span { color: var(--muted); font-size: 12px; }
+.table-button:disabled { background: #eeeeee; color: #888888; cursor: not-allowed; }
+.table-button:disabled span { color: #888888; }
+.selection-message { margin: 18px 0 0; padding: 12px; background: #eef4ef; color: var(--green); font-size: 14px; }
+
+.footer { margin-top: 24px; padding: 16px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+
+@media (max-width: 480px) {
+  .page { width: calc(100% - 24px); }
+  .card { padding: 16px 12px; }
+  .booking-fields { grid-template-columns: 1fr 1fr; }
+  .booking-fields label:first-child { grid-column: 1 / -1; }
+  .table-list { grid-template-columns: repeat(2, 1fr); }
+  .footer { align-items: flex-start; flex-direction: column; }
+}

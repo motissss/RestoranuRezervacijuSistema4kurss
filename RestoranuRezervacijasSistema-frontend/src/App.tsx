@@ -1,0 +1,135 @@
+import { useState } from 'react'
+import './App.css'
+
+type DiningTable = {
+  id: number
+  seats: number
+  booked?: boolean
+}
+
+const tables: DiningTable[] = [
+  { id: 1, seats: 2 },
+  { id: 2, seats: 4 },
+  { id: 3, seats: 2, booked: true },
+  { id: 4, seats: 4 },
+  { id: 5, seats: 6 },
+  { id: 6, seats: 2 },
+]
+
+const timeSlots = ['17:30', '18:00', '18:30', '19:00', '19:30', '20:00']
+
+function getDate(daysFromToday: number) {
+  const date = new Date()
+  date.setDate(date.getDate() + daysFromToday)
+  return date.toLocaleDateString('sv-SE')
+}
+
+function App() {
+  const [date, setDate] = useState(getDate(1))
+  const [time, setTime] = useState('19:00')
+  const [guestCount, setGuestCount] = useState(2)
+  const [selectedTable, setSelectedTable] = useState<number | null>(null)
+
+  function clearTableSelection() {
+    setSelectedTable(null)
+  }
+
+  return (
+    <div className="page">
+      <header className="header">
+        <a className="logo" href="#home">māja</a>
+        <a className="button button-small" href="#tables">Izvēlēties galdiņu</a>
+      </header>
+
+      <main id="home">
+        <section className="intro">
+          <p className="eyebrow">RESTORĀNS · VENTSPILS</p>
+          <h1>Rezervē galdiņu</h1>
+          <p>Izvēlies apmeklējuma laiku un galdiņu.</p>
+        </section>
+
+        <section className="card" id="tables">
+          <h2>Rezervācijas informācija</h2>
+
+          <div className="booking-fields">
+            <label>
+              Datums
+              <input
+                min={getDate(0)}
+                type="date"
+                value={date}
+                onChange={(event) => {
+                  setDate(event.target.value)
+                  clearTableSelection()
+                }}
+              />
+            </label>
+
+            <label>
+              Laiks
+              <select
+                value={time}
+                onChange={(event) => {
+                  setTime(event.target.value)
+                  clearTableSelection()
+                }}
+              >
+                {timeSlots.map((slot) => <option key={slot}>{slot}</option>)}
+              </select>
+            </label>
+
+            <label>
+              Viesi
+              <select
+                value={guestCount}
+                onChange={(event) => {
+                  setGuestCount(Number(event.target.value))
+                  clearTableSelection()
+                }}
+              >
+                {[1, 2, 3, 4, 5, 6].map((number) => (
+                  <option key={number} value={number}>{number}</option>
+                ))}
+              </select>
+            </label>
+          </div>
+
+          <h2 className="table-heading">Pieejamie galdiņi</h2>
+          <div className="table-list" aria-label="Restorāna galdiņi">
+            {tables.map((table) => {
+              const unavailable = table.booked || table.seats < guestCount
+              const isSelected = selectedTable === table.id
+
+              return (
+                <button
+                  aria-pressed={isSelected}
+                  className={`table-button${isSelected ? ' selected' : ''}`}
+                  disabled={unavailable}
+                  key={table.id}
+                  onClick={() => setSelectedTable(table.id)}
+                  type="button"
+                >
+                  <strong>Galdiņš {table.id}</strong>
+                  <span>{table.seats} vietas{table.booked ? ' · aizņemts' : ''}</span>
+                </button>
+              )
+            })}
+          </div>
+
+          {selectedTable !== null && (
+            <p className="selection-message" role="status">
+              Izvēlēts galdiņš {selectedTable} · {date} · {time} · {guestCount} viesi
+            </p>
+          )}
+        </section>
+      </main>
+
+      <footer className="footer">
+        <span>māja · Ventspils</span>
+        <span>Ventspils, Latvija</span>
+      </footer>
+    </div>
+  )
+}
+
+export default App
