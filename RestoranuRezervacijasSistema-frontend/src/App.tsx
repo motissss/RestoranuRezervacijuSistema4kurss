@@ -69,6 +69,8 @@ function App() {
   const [phone, setPhone] = useState('')
   const [bookingOpen, setBookingOpen] = useState(false)
   const [isConfirmed, setIsConfirmed] = useState(false)
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [submissionError, setSubmissionError] = useState('')
   const visibleMenu = category === 'Viss'
     ? menu
     : menu.filter((item) => item.category === category)
@@ -79,9 +81,35 @@ function App() {
     setIsConfirmed(false)
   }
 
-  function confirmBooking(event: FormEvent<HTMLFormElement>) {
+  async function confirmBooking(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    setIsConfirmed(true)
+    setIsSubmitting(true)
+    setSubmissionError('')
+
+    try {
+      const response = await fetch('/api/reservations', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name,
+          phone,
+          reservation_date: date,
+          reservation_time: time,
+          guest_count: guestCount,
+          table_number: selectedTable,
+        }),
+      })
+
+      if (!response.ok) {
+        throw new Error('Rezervāciju neizdevās saglabāt.')
+      }
+
+      setIsConfirmed(true)
+    } catch {
+      setSubmissionError('Neizdevās sazināties ar serveri. Pārbaudi, vai aizmugursistēma ir palaista, un mēģini vēlreiz.')
+    } finally {
+      setIsSubmitting(false)
+    }
   }
 
   function startNewBooking() {
@@ -209,7 +237,10 @@ function App() {
                   value={phone}
                 />
               </label>
-              <button className="button" type="submit">Apstiprināt izvēli</button>
+              {submissionError && <p className="form-error" role="alert">{submissionError}</p>}
+              <button className="button" disabled={isSubmitting} type="submit">
+                {isSubmitting ? 'Saglabā...' : 'Apstiprināt rezervāciju'}
+              </button>
             </form>
           )}
 
@@ -217,7 +248,7 @@ function App() {
             <div className="confirmation" role="status">
               <div>
                 <strong>Paldies, {name}!</strong>
-                <p>Galdiņš {selectedTable} ir izvēlēts. Šis ir priekšskatījums — rezervācija netiek saglabāta.</p>
+                <p>Galdiņš {selectedTable} ir rezervēts uz {date} plkst. {time} {guestCount} viesiem.</p>
               </div>
               <button className="button button-light" onClick={startNewBooking} type="button">
                 Labi
