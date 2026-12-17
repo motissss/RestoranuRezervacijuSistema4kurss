@@ -1,6 +1,6 @@
 # Restorānu rezervāciju sistēma — aizmugursistēma
 
-Šī Laravel 13 lietotne nodrošina tikai lasāmu JSON API restorāniem un to ēdieniem. Pēc noklusējuma tiek izmantota SQLite datubāze.
+Šī Laravel 13 lietotne nodrošina JSON API restorāniem, to ēdieniem un rezervācijām. Pēc noklusējuma tiek izmantota SQLite datubāze.
 
 ## Prasības
 
@@ -47,12 +47,27 @@ Visi galapunkti atgriež JSON datus.
 | --- | --- | --- |
 | `GET` | `/api/restaurants` | Atgriež restorānus alfabētiskā secībā un katra restorāna ēdienus. |
 | `GET` | `/api/restaurants/{restaurant}` | Atgriež vienu restorānu pēc tā identifikatora kopā ar tā ēdieniem. |
+| `GET` | `/api/reservations` | Atgriež saglabāto rezervāciju sarakstu, sākot ar jaunāko. |
+| `POST` | `/api/reservations` | Pārbauda un saglabā jaunu rezervāciju. |
 
-Piemēram, pieprasījums `GET http://127.0.0.1:8000/api/restaurants` atgriež restorānu sarakstu. API pašlaik neizveido un nesaglabā rezervācijas.
+Jaunas rezervācijas pieprasījuma piemērs:
+
+```json
+{
+  "name": "Anna Bērziņa",
+  "phone": "+371 20000000",
+  "reservation_date": "2099-12-20",
+  "reservation_time": "19:00",
+  "guest_count": 2,
+  "table_number": 1
+}
+```
+
+Pieprasījumam izmanto `Content-Type: application/json`. Ja dati ir derīgi, API atgriež izveidoto rezervāciju un HTTP statusu `201`. Nederīgu datu gadījumā Laravel atgriež validācijas kļūdas.
 
 ## Datubāze un sākotnējie dati
 
-Migrācijas izveido restorānu un ēdienu tabulas. Sākotnējo datu ievietotājs izveido piecus restorānus ar sešiem ēdieniem katrā. Lai no jauna izveidotu datubāzi un ievietotu sākotnējos datus, izpildi `php artisan migrate:fresh --seed`. Šī komanda izdzēš esošos datubāzes datus.
+Migrācijas izveido restorānu, ēdienu un rezervāciju tabulas. Sākotnējo datu ievietotājs izveido piecus restorānus ar sešiem ēdieniem katrā un trīs piemēra rezervācijas. Lai no jauna izveidotu datubāzi un ievietotu sākotnējos datus, izpildi `php artisan migrate:fresh --seed`. Šī komanda izdzēš esošos datubāzes datus.
 
 ## Testi
 
