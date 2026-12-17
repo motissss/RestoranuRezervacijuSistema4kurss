@@ -7,7 +7,7 @@ Projekts sastāv no React priekšējās daļas un Laravel aizmugursistēmas. Vie
 - `RestoranuRezervacijasSistema-frontend/` — React, TypeScript un Vite vietne.
 - `RestoranuRezervacijasSistema-backend/` — Laravel API, kurā pēc noklusējuma tiek izmantota SQLite datubāze.
 
-Priekšējā daļā galdiņi, to pieejamība un ēdienkartes saturs ir demonstrācijas dati. Rezervācijas forma pašlaik nesūta datus uz aizmugursistēmu; rezervāciju API var izmantot atsevišķi.
+Galdiņi, to pieejamība un ēdienkartes saturs ir demonstrācijas dati. Rezervācijas forma nosūta izvēlēto galdiņu un kontaktinformāciju uz aizmugursistēmu, kur rezervācija tiek saglabāta datubāzē.
 
 ## Priekšējās daļas palaišana
 
@@ -18,6 +18,8 @@ npm run dev
 ```
 
 Atver Vite norādīto vietējo adresi. Ražošanas būvējumu izveido ar `npm run build`, bet koda stila pārbaudi veic ar `npm run lint`.
+
+Lai rezervācijas forma varētu saglabāt datus, aizmugursistēmai jādarbojas atsevišķā terminālī uz noklusējuma adreses `http://127.0.0.1:8000`.
 
 ## Aizmugursistēmas palaišana
 
