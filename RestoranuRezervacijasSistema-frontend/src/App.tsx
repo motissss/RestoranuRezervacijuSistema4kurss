@@ -101,7 +101,8 @@ function App() {
       })
 
       if (!response.ok) {
-        throw new Error('Rezervāciju neizdevās saglabāt.')
+        setSubmissionError('Rezervāciju neizdevās saglabāt. Pārbaudi ievadītos datus un mēģini vēlreiz.')
+        return
       }
 
       setIsConfirmed(true)
