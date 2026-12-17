@@ -35,7 +35,7 @@ php artisan migrate --seed
 php artisan serve
 ```
 
-API būs pieejams adresē `http://127.0.0.1:8000/api`. Sākotnējie dati ietver piecus restorānus ar sešiem ēdieniem katrā un trīs piemēra rezervācijas.
+API būs pieejams adresē `http://127.0.0.1:8000/api`. Palaižot seederi ar `php artisan migrate --seed`, tas izveido piecus restorānus ar sešiem ēdieniem katrā un trīs piemēra rezervācijas. Ja datubāze jau ir migrēta, seederi var palaist atsevišķi ar `php artisan db:seed`.
 
 ## API galapunkti
 

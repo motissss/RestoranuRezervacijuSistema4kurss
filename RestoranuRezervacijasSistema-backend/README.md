@@ -67,7 +67,7 @@ Pieprasījumam izmanto `Content-Type: application/json`. Ja dati ir derīgi, API
 
 ## Datubāze un sākotnējie dati
 
-Migrācijas izveido restorānu, ēdienu un rezervāciju tabulas. Sākotnējo datu ievietotājs izveido piecus restorānus ar sešiem ēdieniem katrā un trīs piemēra rezervācijas. Lai no jauna izveidotu datubāzi un ievietotu sākotnējos datus, izpildi `php artisan migrate:fresh --seed`. Šī komanda izdzēš esošos datubāzes datus.
+Migrācijas izveido restorānu, ēdienu un rezervāciju tabulas, bet pašas neaizpilda tās ar paraugiem. Seederis, ko palaiž ar `php artisan db:seed`, izveido piecus restorānus ar sešiem ēdieniem katrā un trīs piemēra rezervācijas. Lai no jauna izveidotu datubāzi un ievietotu sākotnējos datus, izpildi `php artisan migrate:fresh --seed`. Šī komanda izdzēš esošos datubāzes datus.
 
 ## Testi
 
