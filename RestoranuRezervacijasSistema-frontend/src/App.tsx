@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react'
+import { useEffect, useState, type FormEvent } from 'react'
 import './App.css'
 
 type DiningTable = {
@@ -12,6 +12,15 @@ type MenuItem = {
   description: string
   price: string
   category: string
+}
+
+type ReservationSummary = {
+  id: number
+  name: string
+  reservation_date: string
+  reservation_time: string
+  guest_count: number
+  table_number: number
 }
 
 const tables: DiningTable[] = [
@@ -71,9 +80,24 @@ function App() {
   const [isConfirmed, setIsConfirmed] = useState(false)
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [submissionError, setSubmissionError] = useState('')
+  const [reservations, setReservations] = useState<ReservationSummary[]>([])
+  const [reservationsError, setReservationsError] = useState('')
   const visibleMenu = category === 'Viss'
     ? menu
     : menu.filter((item) => item.category === category)
+
+  useEffect(() => {
+    fetch('/api/reservations')
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error('Neizdevās ielādēt rezervācijas.')
+        }
+
+        return response.json() as Promise<ReservationSummary[]>
+      })
+      .then(setReservations)
+      .catch(() => setReservationsError('Rezervāciju sarakstu neizdevās ielādēt.'))
+  }, [])
 
   function clearTableSelection() {
     setSelectedTable(null)
@@ -110,6 +134,9 @@ function App() {
         return
       }
 
+      const savedReservation = await response.json() as ReservationSummary
+      setReservations((currentReservations) => [savedReservation, ...currentReservations])
+      setReservationsError('')
       setIsConfirmed(true)
     } catch {
       setSubmissionError('Neizdevās sazināties ar serveri. Pārbaudi, vai aizmugursistēma ir palaista, un mēģini vēlreiz.')
@@ -260,6 +287,26 @@ function App() {
                 Labi
               </button>
             </div>
+          )}
+        </section>
+
+        <section className="card reservations-card" id="reservations">
+          <h2>Saglabātās rezervācijas</h2>
+          {reservationsError ? (
+            <p className="reservation-error" role="alert">{reservationsError}</p>
+          ) : reservations.length === 0 ? (
+            <p className="empty-reservations">Pašlaik nav saglabātu rezervāciju.</p>
+          ) : (
+            <ul className="reservation-list">
+              {reservations.map((reservation) => (
+                <li className="reservation-item" key={reservation.id}>
+                  <strong>{reservation.name}</strong>
+                  <span>
+                    {reservation.reservation_date} · {reservation.reservation_time.slice(0, 5)} · Galdiņš {reservation.table_number} · {reservation.guest_count} viesi
+                  </span>
+                </li>
+              ))}
+            </ul>
           )}
         </section>
 

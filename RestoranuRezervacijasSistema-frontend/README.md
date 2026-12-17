@@ -7,6 +7,7 @@ Priekšējā daļa ir React 19 un TypeScript vienas lapas lietotnes demonstrāci
 - Izvēlēties apmeklējuma datumu, laiku un viesu skaitu.
 - Izvēlēties galdiņu; aizņemtie un viesu skaitam par mazu galdiņi nav pieejami.
 - Ievadīt vārdu un tālruņa numuru, lai izveidotu rezervāciju aizmugursistēmā.
+- Apskatīt saglabāto rezervāciju sarakstu; pēc veiksmīgas izveides tas atjaunojas uzreiz.
 - Pārlūkot ēdienkartes piemērus pēc kategorijas.
 
 Galdiņu pieejamība un ēdienkartes saturs ir demonstrācijas dati pašā priekšējā daļā. Rezervācijas forma nosūta datus uz `POST /api/reservations`. Lai tā darbotos, palaid arī Laravel aizmugursistēmu uz `http://127.0.0.1:8000`; Vite izstrādes serveris automātiski pāradresē API pieprasījumus.

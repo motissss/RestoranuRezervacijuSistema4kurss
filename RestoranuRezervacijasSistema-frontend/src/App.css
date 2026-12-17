@@ -51,6 +51,15 @@
 .confirmation strong { display: block; }
 .confirmation p { margin: 6px 0 0; color: var(--muted); line-height: 1.5; }
 
+.reservations-card { margin-top: 16px; }
+.reservation-list { margin: 0; padding: 0; list-style: none; }
+.reservation-item { display: grid; gap: 5px; padding: 12px 0; border-top: 1px solid var(--line); }
+.reservation-item span,
+.empty-reservations { color: var(--muted); font-size: 13px; }
+.empty-reservations,
+.reservation-error { margin: 0; }
+.reservation-error { color: #a32626; font-size: 13px; }
+
 .menu-card { margin-top: 16px; }
 .categories { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
 .category { padding: 7px 10px; border: 1px solid var(--line); border-radius: 3px; background: white; color: var(--muted); cursor: pointer; font-size: 13px; }
