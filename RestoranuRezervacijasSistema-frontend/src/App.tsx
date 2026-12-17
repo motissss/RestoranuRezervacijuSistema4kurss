@@ -100,6 +100,11 @@ function App() {
         }),
       })
 
+      if (response.status === 409) {
+        setSubmissionError('Šis galdiņš šajā laikā jau ir rezervēts. Izvēlies citu laiku vai galdiņu.')
+        return
+      }
+
       if (!response.ok) {
         setSubmissionError('Rezervāciju neizdevās saglabāt. Pārbaudi ievadītos datus un mēģini vēlreiz.')
         return

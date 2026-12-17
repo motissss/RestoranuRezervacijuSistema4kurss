@@ -97,6 +97,40 @@ class ReservationControllerTest extends TestCase
             ->assertJsonPath('0.name', 'Jaunākā rezervācija');
     }
 
+    public function test_rejects_reservation_when_table_is_already_booked_for_same_date_and_time(): void
+    {
+        $this->travelTo(Carbon::parse('2025-01-01 12:00:00'));
+        $payload = $this->reservationPayload();
+        Reservation::factory()->create([
+            'reservation_date' => $payload['reservation_date'],
+            'reservation_time' => $payload['reservation_time'],
+            'table_number' => $payload['table_number'],
+        ]);
+
+        $response = $this->postJson('/api/reservations', $payload);
+
+        $response
+            ->assertConflict()
+            ->assertJsonPath('message', 'Šis galdiņš šajā laikā jau ir rezervēts.');
+        $this->assertDatabaseCount('reservations', 1);
+    }
+
+    public function test_allows_same_table_when_reservation_time_is_different(): void
+    {
+        $this->travelTo(Carbon::parse('2025-01-01 12:00:00'));
+        $payload = $this->reservationPayload();
+        Reservation::factory()->create([
+            'reservation_date' => $payload['reservation_date'],
+            'reservation_time' => '18:00',
+            'table_number' => $payload['table_number'],
+        ]);
+
+        $response = $this->postJson('/api/reservations', $payload);
+
+        $response->assertCreated();
+        $this->assertDatabaseCount('reservations', 2);
+    }
+
     /** @return array<string, mixed> */
     private function reservationPayload(): array
     {

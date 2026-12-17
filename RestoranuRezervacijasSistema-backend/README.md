@@ -63,7 +63,7 @@ Jaunas rezervācijas pieprasījuma piemērs:
 }
 ```
 
-Pieprasījumam izmanto `Content-Type: application/json`. Ja dati ir derīgi, API atgriež izveidoto rezervāciju un HTTP statusu `201`. Nederīgu datu gadījumā Laravel atgriež validācijas kļūdas.
+Pieprasījumam izmanto `Content-Type: application/json`. Ja dati ir derīgi un galdiņš šajā laikā ir brīvs, API atgriež izveidoto rezervāciju un HTTP statusu `201`. Ja galdiņš jau ir rezervēts šajā datumā un laikā, API atgriež `409 Conflict`; nederīgu datu gadījumā Laravel atgriež validācijas kļūdas.
 
 ## Datubāze un sākotnējie dati
 
