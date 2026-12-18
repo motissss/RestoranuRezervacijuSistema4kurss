@@ -1,16 +1,16 @@
 # Restorānu rezervāciju sistēma — priekšējā daļa
 
-Priekšējā daļa ir React 19 un TypeScript vienas lapas lietotnes demonstrācija, kas veidota ar Vite. Tajā ir redzama restorāna galdiņa rezervācijas plūsma un ēdienkartes piemērs latviešu valodā.
+Priekšējā daļa ir React 19 un TypeScript vienas lapas lietotne, kas veidota ar Vite. Tajā ir redzama restorāna galdiņa rezervācijas plūsma un ēdienkartes skats latviešu valodā.
 
 ## Iespējas
 
 - Izvēlēties apmeklējuma datumu, laiku un viesu skaitu.
-- Izvēlēties galdiņu; aizņemtie un viesu skaitam par mazu galdiņi nav pieejami.
+- Izvēlēties galdiņu; par mazu galdiņu nevar izvēlēties, bet aizņemtība tiek noteikta pēc saglabātajām rezervācijām izvēlētajam datumam un laikam.
 - Ievadīt vārdu un tālruņa numuru, lai izveidotu rezervāciju aizmugursistēmā.
 - Apskatīt saglabāto rezervāciju sarakstu; pēc veiksmīgas izveides tas atjaunojas uzreiz.
-- Pārlūkot ēdienkartes piemērus pēc kategorijas.
+- Pārlūkot ēdienkarti no aizmugursistēmas API pēc kategorijas.
 
-Galdiņu pieejamība un ēdienkartes saturs ir demonstrācijas dati pašā priekšējā daļā. Rezervācijas forma nosūta datus uz `POST /api/reservations`. Lai tā darbotos, palaid arī Laravel aizmugursistēmu uz `http://127.0.0.1:8000`; Vite izstrādes serveris automātiski pāradresē API pieprasījumus.
+Rezervācijas forma izmanto `POST /api/reservations` un `GET /api/reservations`, bet ēdienkarte tiek ielādēta no `GET /api/restaurants`. Lai šīs funkcijas darbotos, palaid arī Laravel aizmugursistēmu uz `http://127.0.0.1:8000`; Vite izstrādes serveris automātiski pāradresē API pieprasījumus.
 
 ## Prasības
 

@@ -4,7 +4,20 @@ import './App.css'
 type DiningTable = {
   id: number
   seats: number
-  booked?: boolean
+}
+
+type Dish = {
+  id: number
+  name: string
+  description: string | null
+  price: string
+  category: string | null
+}
+
+type Restaurant = {
+  id: number
+  name: string
+  dishes: Dish[]
 }
 
 type MenuItem = {
@@ -26,46 +39,30 @@ type ReservationSummary = {
 const tables: DiningTable[] = [
   { id: 1, seats: 2 },
   { id: 2, seats: 4 },
-  { id: 3, seats: 2, booked: true },
+  { id: 3, seats: 2 },
   { id: 4, seats: 4 },
   { id: 5, seats: 6 },
   { id: 6, seats: 2 },
 ]
 
 const timeSlots = ['17:30', '18:00', '18:30', '19:00', '19:30', '20:00']
-const categories = ['Viss', 'Uzkoda', 'Pamatēdiens', 'Deserts']
 
-const menu: MenuItem[] = [
-  {
-    name: 'Rudens sēņu izlase',
-    description: 'Meža sēnes, sviesta mērce un grauzdēta maize',
-    price: '12 €',
-    category: 'Uzkoda',
-  },
-  {
-    name: 'Lēni gatavots liellops',
-    description: 'Kartupeļu krēms, sakņu dārzeņi un timiāna sula',
-    price: '24 €',
-    category: 'Pamatēdiens',
-  },
-  {
-    name: 'Cūkas fileja ar ābolu',
-    description: 'Cepts ābols, selerijas biezenis un salvijas sviests',
-    price: '21 €',
-    category: 'Pamatēdiens',
-  },
-  {
-    name: 'Dzērveņu debesmanna',
-    description: 'Mandeļu drumstalas un vaniļas krēms',
-    price: '8 €',
-    category: 'Deserts',
-  },
-]
+function formatPrice(price: string) {
+  const value = Number(price)
+  if (Number.isNaN(value)) {
+    return price
+  }
+  return `${value.toFixed(2)} €`
+}
 
 function getDate(daysFromToday: number) {
   const date = new Date()
   date.setDate(date.getDate() + daysFromToday)
   return date.toLocaleDateString('sv-SE')
+}
+
+function normalizeTime(value: string) {
+  return value.slice(0, 5)
 }
 
 function App() {
@@ -82,9 +79,8 @@ function App() {
   const [submissionError, setSubmissionError] = useState('')
   const [reservations, setReservations] = useState<ReservationSummary[]>([])
   const [reservationsError, setReservationsError] = useState('')
-  const visibleMenu = category === 'Viss'
-    ? menu
-    : menu.filter((item) => item.category === category)
+  const [restaurants, setRestaurants] = useState<Restaurant[]>([])
+  const [menuError, setMenuError] = useState('')
 
   useEffect(() => {
     fetch('/api/reservations')
@@ -98,6 +94,40 @@ function App() {
       .then(setReservations)
       .catch(() => setReservationsError('Rezervāciju sarakstu neizdevās ielādēt.'))
   }, [])
+
+  useEffect(() => {
+    fetch('/api/restaurants')
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error('Neizdevās ielādēt ēdienkarti.')
+        }
+
+        return response.json() as Promise<Restaurant[]>
+      })
+      .then(setRestaurants)
+      .catch(() => setMenuError('Ēdienkarti neizdevās ielādēt.'))
+  }, [])
+
+  const menu: MenuItem[] = restaurants.flatMap((restaurant) =>
+    restaurant.dishes.map((dish) => ({
+      name: dish.name,
+      description: dish.description ?? '',
+      price: formatPrice(dish.price),
+      category: dish.category ?? 'Cits',
+    })),
+  )
+
+  const categories = ['Viss', ...Array.from(new Set(menu.map((item) => item.category)))]
+  const activeCategory = categories.includes(category) ? category : 'Viss'
+  const visibleMenu = activeCategory === 'Viss'
+    ? menu
+    : menu.filter((item) => item.category === activeCategory)
+
+  const bookedTableIds = new Set(
+    reservations
+      .filter((reservation) => reservation.reservation_date === date && normalizeTime(reservation.reservation_time) === time)
+      .map((reservation) => reservation.table_number),
+  )
 
   function clearTableSelection() {
     setSelectedTable(null)
@@ -217,7 +247,8 @@ function App() {
           <h2 className="table-heading">Pieejamie galdiņi</h2>
           <div className="table-list" aria-label="Restorāna galdiņi">
             {tables.map((table) => {
-              const unavailable = table.booked || table.seats < guestCount
+              const booked = bookedTableIds.has(table.id)
+              const unavailable = booked || table.seats < guestCount
               const isSelected = selectedTable === table.id
 
               return (
@@ -234,7 +265,7 @@ function App() {
                   type="button"
                 >
                   <strong>Galdiņš {table.id}</strong>
-                  <span>{table.seats} vietas{table.booked ? ' · aizņemts' : ''}</span>
+                  <span>{table.seats} vietas{booked ? ' · aizņemts' : ''}</span>
                 </button>
               )
             })}
@@ -302,7 +333,7 @@ function App() {
                 <li className="reservation-item" key={reservation.id}>
                   <strong>{reservation.name}</strong>
                   <span>
-                    {reservation.reservation_date} · {reservation.reservation_time.slice(0, 5)} · Galdiņš {reservation.table_number} · {reservation.guest_count} viesi
+                    {reservation.reservation_date} · {normalizeTime(reservation.reservation_time)} · Galdiņš {reservation.table_number} · {reservation.guest_count} viesi
                   </span>
                 </li>
               ))}
@@ -312,31 +343,39 @@ function App() {
 
         <section className="card menu-card" id="menu">
           <h2>Ēdienkarte</h2>
-          <div className="categories" aria-label="Ēdienu kategorijas">
-            {categories.map((item) => (
-              <button
-                aria-pressed={category === item}
-                className={category === item ? 'category active' : 'category'}
-                key={item}
-                onClick={() => setCategory(item)}
-                type="button"
-              >
-                {item}
-              </button>
-            ))}
-          </div>
-          <ul className="menu-list">
-            {visibleMenu.map((item) => (
-              <li className="menu-item" key={item.name}>
-                <div>
-                  <p className="menu-category">{item.category}</p>
-                  <h3>{item.name}</h3>
-                  <p className="menu-description">{item.description}</p>
-                </div>
-                <strong>{item.price}</strong>
-              </li>
-            ))}
-          </ul>
+          {menuError ? (
+            <p className="reservation-error" role="alert">{menuError}</p>
+          ) : menu.length === 0 ? (
+            <p className="empty-reservations">Ēdienkarte pašlaik nav pieejama.</p>
+          ) : (
+            <>
+              <div className="categories" aria-label="Ēdienu kategorijas">
+                {categories.map((item) => (
+                  <button
+                    aria-pressed={activeCategory === item}
+                    className={activeCategory === item ? 'category active' : 'category'}
+                    key={item}
+                    onClick={() => setCategory(item)}
+                    type="button"
+                  >
+                    {item}
+                  </button>
+                ))}
+              </div>
+              <ul className="menu-list">
+                {visibleMenu.map((item) => (
+                  <li className="menu-item" key={`${item.name}-${item.category}-${item.price}`}>
+                    <div>
+                      <p className="menu-category">{item.category}</p>
+                      <h3>{item.name}</h3>
+                      <p className="menu-description">{item.description}</p>
+                    </div>
+                    <strong>{item.price}</strong>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
         </section>
       </main>
 
